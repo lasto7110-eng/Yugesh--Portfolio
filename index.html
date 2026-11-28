@@ -908,16 +908,8 @@ portfolioGrid.addEventListener('pointerout',e=>{
  const card=e.target.closest('.proj');if(!card||card.contains(e.relatedTarget))return;
  closeInlineVideo(card);
 });
-portfolioGrid.addEventListener('click',e=>{
- const card=e.target.closest('.proj');if(!card)return;
- const p=SITE.projects[card.dataset.i];if(!p?.video)return;
- if(!e.target.closest('.thumb')&&!e.target.closest('.inline-close'))return;
- if(e.target.closest('.inline-close')){e.preventDefault();e.stopImmediatePropagation();closeInlineVideo(card);return}
- e.preventDefault();e.stopImmediatePropagation();
- // A click opens sound-enabled controls. Mobile tap works as well.
- openInlineVideo(card,true);
-},true);
-$("#grid").onclick=e=>{const b=e.target.closest(".proj");if(!b)return;const p=SITE.projects[b.dataset.i];
+$("#grid").onclick=e=>{const b=e.target.closest(".proj");if(!b)return;const p=SITE.projects[b.dataset.i];if(!p)return;
+ closeInlineVideo(b);
  const media=projectMedia(p);
  dlg.innerHTML=`<div class="mb"><button class="x" aria-label="Close" onclick="dlg.close()">×</button><span class="label">${escapeHTML(p.c)}</span><h3>${escapeHTML(p.t)}</h3>${media}<p style="margin-top:16px">${escapeHTML(p.d)}</p>${window.renderProjectCaseStudy?window.renderProjectCaseStudy(p):`<dl><dt>Creative objective</dt><dd>${escapeHTML(p.obj)}</dd><dt>Tools used</dt><dd>${escapeHTML(p.tools)}</dd></dl>`}${p.image||p.video?"":'<p style="font-size:.85rem">Placeholder example. Not a verified completed project.</p>'}</div>`;
  dlg.showModal()};
@@ -1011,9 +1003,9 @@ async function loadContent(){
   const grid=document.querySelector('#grid');
   SITE.projects.length=0;
   const originalCount=0;
-  SITE.projects.push(...projects.map(x=>({id:String(x.id),t:x.title,c:categoryMap[x.category],d:x.description||'',obj:x.description||'',tools:'',image:safeURL(x.image_url),video:safeURL(x.video_url),link:''})));
+  SITE.projects.push(...projects.map(x=>({id:String(x.id),t:x.title,c:categoryMap[x.category],d:x.description||'',obj:x.description||'',tools:window.portfolioCaseStudies?.[String(x.id)]?.tools||'',image:safeURL(x.image_url),video:safeURL(x.video_url),link:''})));
   grid.replaceChildren();
-  grid.insertAdjacentHTML('afterbegin',projects.map((x,i)=>{const p=SITE.projects[originalCount+i];return `<button class="proj" data-i="${originalCount+i}" data-c="${escapeHTML(p.c)}" aria-label="Open ${escapeHTML(p.t)}"><div class="thumb">${p.image?`<img src="${escapeHTML(p.image)}" alt="${escapeHTML(p.t)}" loading="lazy" style="width:100%;height:100%;object-fit:contain">`:`<div class="in">${p.video?'Watch video':'New project'}</div>`}${p.video?'<span class="inline-play" aria-hidden="true">▶</span>':''}</div><div class="pb"><div><div class="cat">${escapeHTML(p.c)}</div><h3>${escapeHTML(p.t)}</h3></div>${p.video?'<span class="inline-arrow" aria-hidden="true">↗</span>':''}<p>${escapeHTML(p.d)}</p></div></button>`}).join(''));
+  grid.insertAdjacentHTML('afterbegin',projects.map((x,i)=>{const p=SITE.projects[originalCount+i];return `<button class="proj" data-i="${originalCount+i}" data-c="${escapeHTML(p.c)}" aria-label="Open ${escapeHTML(p.t)}"><div class="thumb">${p.image?`<img src="${escapeHTML(p.image)}" alt="${escapeHTML(p.t)}" loading="lazy" style="width:100%;height:100%;object-fit:contain">`:`<div class="in">${p.video?'Watch video':'New project'}</div>`}${p.video?'<span class="inline-play" aria-hidden="true">▶</span>':''}</div><div class="pb"><div class="project-card-copy"><h3>${escapeHTML(p.t)}</h3>${String(p.tools||'').trim()?`<div class="project-tools"><span>Tools used</span><div>${escapeHTML(p.tools)}</div></div>`:''}</div><span class="inline-arrow" aria-hidden="true">↗</span></div></button>`}).join(''));
  }
  if(!projects.length){document.getElementById('grid').innerHTML='<p class="muted">Projects will appear here after you create categories and upload content.</p>'}
  window.dispatchEvent(new Event('projects-updated'));
@@ -1086,6 +1078,24 @@ updateResumeLink();
    if(reduced.matches){section.style.height='';track.style.transform='';return}
    /* Reset transform before measuring, so dynamic Supabase cards are included. */
    track.style.transform='translate3d(0,0,0)';
+   const cards=[...track.querySelectorAll('.proj:not(.hide)')];
+   const wrap=pin.querySelector('.wrap');
+   if(cards.length&&wrap){
+     const pinStyle=getComputedStyle(pin),vs=getComputedStyle(viewport);
+     const overhead=wrap.getBoundingClientRect().height-viewport.getBoundingClientRect().height;
+     const available=pin.clientHeight-parseFloat(pinStyle.paddingTop)-parseFloat(pinStyle.paddingBottom)-overhead-parseFloat(vs.paddingTop)-parseFloat(vs.paddingBottom)-12;
+     const maxWidth=Math.min(viewport.clientWidth*.76,270);
+     let width=Math.max(100,Math.min(maxWidth,available*9/16));
+     for(let i=0;i<5;i++){
+       track.style.setProperty('--project-fit-width',width+'px');
+       const meta=Math.max(...cards.map(c=>c.querySelector('.pb')?.getBoundingClientRect().height||0));
+       const next=Math.max(85,Math.min(maxWidth,(available-meta-4)*9/16));
+       if(Math.abs(next-width)<1)break;
+       width=Math.min(width,next);
+     }
+     track.style.setProperty('--project-fit-width',width+'px');
+     pin.style.overflowY=wrap.getBoundingClientRect().height>pin.clientHeight-parseFloat(pinStyle.paddingTop)-parseFloat(pinStyle.paddingBottom)?'auto':'';
+   }
    distance=Math.max(0,track.scrollWidth-viewport.clientWidth);
    travel=distance;
    section.style.height=`${Math.ceil(pin.getBoundingClientRect().height+travel)}px`;
@@ -1317,10 +1327,10 @@ updateResumeLink();
  }
  const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const safe=x=>{try{const u=new URL(x);return ['https:','http:'].includes(u.protocol)?u.href:''}catch{return ''}};
- window.portfolioCaseStudies={};
+ window.portfolioCaseStudies=window.portfolioCaseStudies||{};
  window.renderProjectCaseStudy=p=>{
   const cs=window.portfolioCaseStudies?.[String(p.id)]||{};
-  const blocks=[['THE BRIEF',cs.brief||p.obj],['CREATIVE APPROACH',cs.approach],['TOOLS USED',cs.tools||p.tools],['FINAL OUTCOME',cs.outcome]];
+  const blocks=[['THE BRIEF',cs.brief||(p.obj!==p.d?p.obj:'')],['CREATIVE APPROACH',cs.approach],['TOOLS USED',cs.tools||p.tools],['FINAL OUTCOME',cs.outcome]];
   return '<div class="case-study">'+blocks.filter(([,v])=>String(v||'').trim()).map(([label,v])=>'<div class="case-section"><h4>'+esc(label)+'</h4><p>'+esc(v)+'</p></div>').join('')+(safe(p.link)?'<a class="case-cta" target="_blank" rel="noopener noreferrer" href="'+esc(safe(p.link))+'">VIEW PROJECT ↗</a>':'')+'</div>';
  };
  const section=document.getElementById('showreel'),frame=document.getElementById('showreelFrame'),poster=document.getElementById('showreelPoster'),play=document.getElementById('showreelPlay');
@@ -1528,5 +1538,18 @@ updateResumeLink();
 #work .work-viewport{padding-block:8px;}
 @media(max-width:768px){#work .work-pin{padding-top:72px;}#work #grid .proj{--portrait-height:clamp(100px,calc(100svh - 300px),480px);}}
 @media(max-height:420px){#work .work-pin{overflow-y:auto;align-items:flex-start;}#work .work-pin h2{font-size:1.3rem;}}
+</style><style id="premium-project-card-redesign">
+#work #grid .proj{width:var(--project-fit-width, min(76vw,220px))!important;flex:0 0 var(--project-fit-width,min(76vw,220px))!important}
+#work #grid .proj .pb{padding:10px;align-items:start;grid-template-columns:minmax(0,1fr) auto;gap:6px}
+#work #grid .proj .pb .cat,#work #grid .proj .pb p{display:none!important}
+#work #grid .proj .pb h3{display:block!important;-webkit-line-clamp:unset!important;overflow:visible!important;white-space:normal!important;overflow-wrap:anywhere;color:#d5ff4c!important;font-size:clamp(.78rem,1.1vw,.95rem);line-height:1.35;margin:0;transform:none!important;opacity:1!important}
+#work #grid .project-tools{margin-top:7px;color:#e2e4e8;font-size:.72rem;line-height:1.4;white-space:pre-wrap;overflow-wrap:anywhere}
+#work #grid .project-tools span{display:block;color:#aeb3bc;font-size:.65rem;margin-bottom:3px}
+#work #grid .inline-arrow{color:#d5ff4c!important;font-size:18px}
+#dlg{background:#17191e;color:#f2f2ed;max-height:90dvh;overflow:auto}
+#dlg .mb>h3,#dlg .case-section h4,#dlg .label{color:#d5ff4c!important}
+#dlg .mb p{color:#e0e1e4;overflow-wrap:anywhere;white-space:pre-wrap}
+#dlg .mb video,#dlg .mb img{max-height:65dvh;object-fit:contain}
+#dlg .mb a{color:#d5ff4c}#dlg .mb .x{color:#fff;background:#303238}
 </style></body>
 </html>
