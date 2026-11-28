@@ -101,7 +101,7 @@ h1 span:nth-child(2) b{transition-delay:.12s}h1 span:nth-child(3) b{transition-d
 .proj{background:var(--surface);border:1px solid var(--border);border-radius:18px;overflow:hidden;cursor:pointer;text-align:left;padding:0;font:inherit;color:inherit;display:block;transition:transform .3s,box-shadow .3s,opacity .3s}
 .proj:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(23,25,28,.09)}
 .proj.hide{display:none}
-.thumb{aspect-ratio:16/10;background:var(--background);overflow:hidden;position:relative;border-bottom:1px solid var(--border)}
+.thumb{aspect-ratio:9/16;background:var(--background);overflow:hidden;position:relative;border-bottom:1px solid var(--border)}
 .thumb .in{position:absolute;inset:0;display:grid;place-items:center;background:repeating-linear-gradient(135deg,var(--background) 0 14px,#ECEEF0 14px 28px);transition:transform .6s ease-out;font:600 .8rem Manrope;color:var(--steel-grey);letter-spacing:.08em;text-transform:uppercase}
 .proj:hover .in{transform:scale(1.06)}
 .badge{position:absolute;top:12px;left:12px;background:var(--surface);border:1px solid var(--border);border-radius:999px;font:600 .7rem Manrope;padding:4px 10px;color:var(--body-text)}
@@ -682,7 +682,12 @@ html.ld-locked,html.ld-locked body{overflow:hidden!important}
  background:radial-gradient(ellipse at center,rgba(196,255,112,.24) 0%,rgba(143,251,131,.15) 20%,rgba(91,215,154,.075) 40%,rgba(80,190,142,.025) 58%,transparent 77%)!important;
  filter:blur(35px)!important;mix-blend-mode:screen!important;
 }
-</style></head>
+</style><style id="portrait-project-thumbnails">
+#work #grid .proj .thumb{aspect-ratio:9 / 16;height:auto;width:100%;}
+#work #grid .proj .thumb>img{width:100%;height:100%;object-fit:contain;display:block;}
+#work #grid .proj:hover .thumb>img{transform:none;}
+</style>
+</head>
 <body>
 <div id="pre" class="laptop-dive-intro" role="dialog" aria-modal="true" aria-label="Yugesh cinematic portfolio introduction" tabindex="-1">
   <div class="ld-noise" aria-hidden="true"></div>
@@ -815,7 +820,7 @@ $("#app").innerHTML=`
 <section id="work" class="horizontal-work" style="padding-top:24px"><div class="work-pin"><div class="wrap">
 <span class="label">Selected work</span><h2>My creative <span class="c">portfolio.</span></h2>
 <div class="filters" id="filters" role="group" aria-label="Filter projects">${cats.map((c,i)=>`<button data-c="${c}" class="${i?'':'on'}" aria-pressed="${!i}">${c}</button>`).join("")}</div>
-<div class="work-viewport" id="workViewport"><div class="grid" id="grid">${[].map((p,i)=>`<button class="proj" data-i="${i}" data-c="${p.c}" aria-label="Open ${p.t}"><div class="thumb">${p.image?`<img src="${p.image}" alt="${p.t}" loading="lazy" style="width:100%;height:100%;object-fit:cover">`:`<div class="in">Project ${String(i+1).padStart(2,"0")}</div>`}${p.image||p.video?"":'<span class="badge">Editable example</span>'}${p.video?'<span class="inline-play" aria-hidden="true">▶</span>':''}</div><div class="pb"><div><div class="cat">${p.c}</div><h3>${p.t}</h3></div>${ar}<p>${p.d}</p></div></button>`).join("")}</div>
+<div class="work-viewport" id="workViewport"><div class="grid" id="grid">${[].map((p,i)=>`<button class="proj" data-i="${i}" data-c="${p.c}" aria-label="Open ${p.t}"><div class="thumb">${p.image?`<img src="${p.image}" alt="${p.t}" loading="lazy" style="width:100%;height:100%;object-fit:contain">`:`<div class="in">Project ${String(i+1).padStart(2,"0")}</div>`}${p.image||p.video?"":'<span class="badge">Editable example</span>'}${p.video?'<span class="inline-play" aria-hidden="true">▶</span>':''}</div><div class="pb"><div><div class="cat">${p.c}</div><h3>${p.t}</h3></div>${ar}<p>${p.d}</p></div></button>`).join("")}</div>
 <div class="work-progress" aria-hidden="true"><span id="workProgress"></span></div><p class="work-hint">Scroll down to explore projects horizontally · Continue scrolling for the next section</p><p style="margin-top:10px;font-size:.78rem">These are placeholders, not verified completed projects. Add real media in the SITE data at the top of this file.</p>
 </div></div></div></section>
 
@@ -1023,7 +1028,7 @@ async function loadContent(){
   const originalCount=0;
   SITE.projects.push(...projects.map(x=>({id:String(x.id),t:x.title,c:categoryMap[x.category],d:x.description||'',obj:x.description||'',tools:'',image:safeURL(x.image_url),video:safeURL(x.video_url),link:''})));
   grid.replaceChildren();
-  grid.insertAdjacentHTML('afterbegin',projects.map((x,i)=>{const p=SITE.projects[originalCount+i];return `<button class="proj" data-i="${originalCount+i}" data-c="${escapeHTML(p.c)}" aria-label="Open ${escapeHTML(p.t)}"><div class="thumb">${p.image?`<img src="${escapeHTML(p.image)}" alt="${escapeHTML(p.t)}" loading="lazy" style="width:100%;height:100%;object-fit:cover">`:`<div class="in">${p.video?'Watch video':'New project'}</div>`}${p.video?'<span class="inline-play" aria-hidden="true">▶</span>':''}</div><div class="pb"><div><div class="cat">${escapeHTML(p.c)}</div><h3>${escapeHTML(p.t)}</h3></div>${p.video?'<span class="inline-arrow" aria-hidden="true">↗</span>':''}<p>${escapeHTML(p.d)}</p></div></button>`}).join(''));
+  grid.insertAdjacentHTML('afterbegin',projects.map((x,i)=>{const p=SITE.projects[originalCount+i];return `<button class="proj" data-i="${originalCount+i}" data-c="${escapeHTML(p.c)}" aria-label="Open ${escapeHTML(p.t)}"><div class="thumb">${p.image?`<img src="${escapeHTML(p.image)}" alt="${escapeHTML(p.t)}" loading="lazy" style="width:100%;height:100%;object-fit:contain">`:`<div class="in">${p.video?'Watch video':'New project'}</div>`}${p.video?'<span class="inline-play" aria-hidden="true">▶</span>':''}</div><div class="pb"><div><div class="cat">${escapeHTML(p.c)}</div><h3>${escapeHTML(p.t)}</h3></div>${p.video?'<span class="inline-arrow" aria-hidden="true">↗</span>':''}<p>${escapeHTML(p.d)}</p></div></button>`}).join(''));
  }
  if(!projects.length){document.getElementById('grid').innerHTML='<p class="muted">Projects will appear here after you create categories and upload content.</p>'}
  window.dispatchEvent(new Event('projects-updated'));
