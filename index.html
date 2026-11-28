@@ -1525,5 +1525,23 @@ updateResumeLink();
  root.addEventListener('pointerleave',()=>{active=false;halo.classList.remove('ld-active');core.classList.remove('ld-active')});
 })();
 </script>
-</body>
+<style id="portrait-viewport-fit">
+/* Keep the complete portrait card inside the sticky viewport. */
+#work .work-pin{box-sizing:border-box;padding-top:88px;padding-bottom:12px;}
+#work .work-pin>.wrap{min-width:0;}
+#work .work-pin h2{font-size:clamp(1.5rem,4.5vw,3rem);line-height:1.05;margin:5px 0 12px;max-width:none;}
+#work .filters{margin-bottom:12px;max-height:44px;overflow-y:auto;}
+#work .filters button{padding:6px 12px;}
+#work #grid{align-items:flex-start;}
+#work #grid .proj{--portrait-height:clamp(100px,calc(100svh - 355px),480px);width:min(76vw,calc(var(--portrait-height) * .5625))!important;flex:0 0 min(76vw,calc(var(--portrait-height) * .5625))!important;}
+#work #grid .proj .thumb{width:100%;height:auto;aspect-ratio:9/16;}
+#work #grid .proj .pb{padding:9px;gap:3px 5px;}
+#work #grid .proj .pb h3{font-size:.9rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+#work #grid .proj .pb p{display:none;}
+#work .work-progress{margin-top:8px;}
+#work .work-hint{margin-top:5px;}
+#work .work-viewport{padding-block:8px;}
+@media(max-width:768px){#work .work-pin{padding-top:72px;}#work #grid .proj{--portrait-height:clamp(100px,calc(100svh - 300px),480px);}}
+@media(max-height:420px){#work .work-pin{overflow-y:auto;align-items:flex-start;}#work .work-pin h2{font-size:1.3rem;}}
+</style></body>
 </html>
