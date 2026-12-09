@@ -206,6 +206,7 @@ async function refresh(){
   const copy=document.createElement('div');const strong=document.createElement('strong');strong.textContent=x.title;
   const p=document.createElement('div');p.className='muted';p.textContent=x.category+' · '+(x.description||'').slice(0,90);copy.append(strong,p);left.append(copy);
   const actions=document.createElement('div');actions.className='item-actions';
+   if(x.category!=='certificate'){const feature=document.createElement('button');feature.type='button';feature.className='outline';feature.textContent=x.is_featured?'★ Featured':'☆ Feature';feature.setAttribute('aria-pressed',String(!!x.is_featured));feature.onclick=async()=>{feature.disabled=true;try{const {error}=await db.from('portfolio_items').update({is_featured:!x.is_featured}).eq('id',x.id);if(error)throw error;await refresh()}catch(e){alert(e.message);feature.disabled=false}};actions.append(feature)}
   if(canSort){
    for(const [direction,symbol] of [[-1,'↑'],[1,'↓']]){
     const move=document.createElement('button');move.type='button';move.className='outline order-btn';move.textContent=symbol;move.title=direction<0?'Move up':'Move down';move.setAttribute('aria-label',move.title+' '+x.title);move.disabled=(direction<0&&i===0)||(direction>0&&i===filtered.length-1);
