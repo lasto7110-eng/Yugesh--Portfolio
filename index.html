@@ -717,6 +717,14 @@ html.ld-locked,html.ld-locked body{overflow:hidden!important}
 @media(max-width:650px){#experience .jc-stage{grid-template-columns:86px minmax(0,1fr);gap:15px;top:85px}#experience .journey-layout{min-height:calc(100vh + 360px)}}
 @media(max-height:550px){#experience .jc-stage{top:70px}}
 @media(prefers-reduced-motion:reduce){#experience .tl .it,#experience .tl .it.jc-active{transition:none;transform:none}}
+
+/* Experience typography only */
+#experience .tl .it .date{font-size:clamp(13px,1.1vw,16px);line-height:1.5;margin-bottom:8px}
+#experience .tl .it h3{font-size:clamp(22px,2.25vw,34px);line-height:1.2;margin-bottom:10px;letter-spacing:-.025em}
+#experience .tl .it .sub{font-size:clamp(15px,1.3vw,19px);line-height:1.5;margin-bottom:18px}
+#experience .tl .it ul,#experience .tl .it li{font-size:clamp(15px,1.25vw,18px);line-height:1.65}
+#experience .tl .it li{margin-bottom:7px}
+@media(max-width:650px){#experience .tl .it h3{font-size:21px}#experience .tl .it .sub,#experience .tl .it ul,#experience .tl .it li{font-size:14px;line-height:1.5}#experience .tl .it .date{font-size:12px}}
 </style></head>
 <body>
 <div id="pre" class="laptop-dive-intro" role="dialog" aria-modal="true" aria-label="Yugesh cinematic portfolio introduction" tabindex="-1">
