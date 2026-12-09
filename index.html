@@ -1448,7 +1448,7 @@ updateResumeLink();
   intro.setAttribute('aria-hidden','true');setTimeout(()=>intro.remove(),800);
  };
  const dive=()=>{
-  if(state!=='hero')return;state='diving';
+  if(state!=='hero')return;state='diving';setTimeout(()=>{if(state==='diving')unlock();},2800);
   if(reduced){unlock();return;}
   intro.classList.add('ld-ready');
   const scanStyle=document.createElement('style');scanStyle.textContent='#pre .ld-id:after{display:none!important}';intro.append(scanStyle);
@@ -1458,7 +1458,7 @@ updateResumeLink();
    badge.style.transform='rotate(0deg)';badge.style.filter='';
    const scan=document.createElement('span');
    scan.style.cssText='position:absolute;left:0;right:0;top:0;height:3px;background:#d1ff59;box-shadow:0 0 18px 5px #b5ff53;pointer-events:none;z-index:20';
-   badge.append(scan);scan.animate([{top:'0%',opacity:0},{top:'5%',opacity:1,offset:.1},{top:'100%',opacity:1,offset:.9},{top:'100%',opacity:0}],{duration:720,fill:'forwards'});
+   badge.append(scan);scan.animate?.([{top:'0%',opacity:0},{top:'5%',opacity:1,offset:.1},{top:'100%',opacity:1,offset:.9},{top:'100%',opacity:0}],{duration:720,fill:'forwards'});
    const status=document.createElement('span');status.setAttribute('role','status');
    status.style.cssText='position:absolute;top:calc(100% + 12px);left:50%;transform:translateX(-50%);white-space:nowrap;background:#10251c;color:#d1ff59;padding:8px 12px;border:1px solid #a5d76b;border-radius:4px;font-size:10px;font-weight:800;letter-spacing:.12em;z-index:21';
    status.textContent='SCANNING';badge.append(status);
@@ -1479,7 +1479,6 @@ updateResumeLink();
   },1050);
   setTimeout(()=>{if(state==='diving')unlock();},2600);
  };
- try{if(localStorage.getItem('yugesh-intro-seen')==='1'){unlock();return}}catch{}
  document.getElementById('ldEnter')?.addEventListener('click',dive);
  document.getElementById('ldSkip')?.addEventListener('click',unlock);
  // Soft multi-layer parallax when the pointer travels, especially around the arrow.
@@ -1550,6 +1549,7 @@ updateResumeLink();
  const touchmove=e=>{if(state==='done')return;if(e.cancelable)e.preventDefault();if(state==='hero'&&!drag&&touchY!==null&&touchY-(e.touches[0]?.clientY??touchY)>40)dive()};
  const key=e=>{if(state==='done')return;if(['ArrowDown','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();dive()}if(e.key==='Escape'){e.preventDefault();unlock()}};
  window.addEventListener('wheel',wheel,{passive:false});window.addEventListener('touchstart',touchstart,{passive:true});window.addEventListener('touchmove',touchmove,{passive:false});window.addEventListener('keydown',key);
+ try{if(localStorage.getItem('yugesh-intro-seen')==='1'){unlock();return}}catch{}
  intro.focus({preventScroll:true});
 })();
 </script>
