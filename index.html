@@ -706,6 +706,17 @@ html.ld-locked,html.ld-locked body{overflow:hidden!important}
 #experience .tl .it.jc-active{animation:jcContent .55s cubic-bezier(.2,.7,.2,1) both}
 @keyframes jcContent{from{opacity:.22;transform:translateX(18px)}to{opacity:1;transform:translateX(0)}}
 @media(prefers-reduced-motion:reduce){#experience .tl .it.jc-active{animation:none}}
+
+#experience .journey-layout{display:block;min-height:calc(100vh + 420px)}
+#experience .jc-stage{position:sticky;top:clamp(90px,22vh,190px);display:grid;grid-template-columns:minmax(130px,.65fr) minmax(0,1.6fr);gap:clamp(24px,6vw,90px);align-items:start}
+#experience .journey-calendar{position:static}
+#experience .tl{display:grid;min-width:0}
+#experience .tl .it,#experience .tl .it:last-child{grid-area:1/1;min-height:0;margin:0;padding-bottom:20px;opacity:0;visibility:hidden;pointer-events:none;animation:none;transform:translateY(18px);transition:opacity .38s ease,transform .48s cubic-bezier(.2,.7,.2,1),visibility 0s linear .48s}
+#experience .tl .it:not(.jc-active){opacity:0}
+#experience .tl .it.jc-active{opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0);animation:none;transition:opacity .42s ease .12s,transform .5s cubic-bezier(.2,.7,.2,1) .12s,visibility 0s}
+@media(max-width:650px){#experience .jc-stage{grid-template-columns:86px minmax(0,1fr);gap:15px;top:85px}#experience .journey-layout{min-height:calc(100vh + 360px)}}
+@media(max-height:550px){#experience .jc-stage{top:70px}}
+@media(prefers-reduced-motion:reduce){#experience .tl .it,#experience .tl .it.jc-active{transition:none;transform:none}}
 </style></head>
 <body>
 <div id="pre" class="laptop-dive-intro" role="dialog" aria-modal="true" aria-label="Yugesh cinematic portfolio introduction" tabindex="-1">
@@ -815,10 +826,10 @@ $("#app").innerHTML=`
 
 <section id="experience" style="padding-top:24px"><div class="wrap">
 <span class="label">Experience</span><h2>My creative journey.</h2>
-<div class="journey-layout"><aside class="journey-calendar" aria-hidden="true"><div class="jc-label">Career timeline</div><div class="jc-page"><div class="jc-top">JOURNEY</div><span class="jc-year">2023</span><div class="jc-period">2023 – 2026</div></div><div class="jc-track"><span></span></div></aside><div class="tl">
+<div class="journey-layout"><div class="jc-stage"><aside class="journey-calendar" aria-hidden="true"><div class="jc-label">Career timeline</div><div class="jc-page"><div class="jc-top">JOURNEY</div><span class="jc-year">2023</span><div class="jc-period">2023 – 2026</div></div><div class="jc-track"><span></span></div></aside><div class="tl">
 <div class="it jc-active" data-year="2023" data-period="2023 – 2026"><div class="date">2023 – 2026</div><h3>Video Editing & Graphic Design — College Events</h3><p class="sub">Sri S. Ramasamy Naidu Memorial College · Sattur, Tamil Nadu</p><ul><li>Designed cultural and departmental event posters.</li><li>Edited event highlights and promotional videos.</li><li>Collaborated with student teams on event promotions.</li></ul></div>
 <div class="it" data-year="2026" data-period="July – Present"><div class="date">July 2026 – Present</div><h3>Digital Marketing Executive</h3><p class="sub">CARE AKPS Hospital · Virudhunagar, Tamil Nadu</p><ul><li>Create promotional videos and social media reels.</li><li>Design social media graphics and promotional materials.</li><li>Support hospital digital marketing campaigns.</li><li>Plan digital content and apply AI-assisted creative workflows.</li></ul></div>
-</div></div></div></section>
+</div></div></div></div></section>
 
 <section id="showreel" aria-label="Creative showreel" hidden><div class="wrap"><div class="showreel-top"><div><span class="label" style="color:#83b5ff">Selected motion work</span><h2>Creative <span style="color:#69a4ff">showreel.</span></h2></div><p>Video editing, visual storytelling and creative experiments — all in one place.</p></div><div class="showreel-frame" id="showreelFrame"><div class="showreel-poster" id="showreelPoster"><button type="button" class="showreel-play" id="showreelPlay" aria-label="Play creative showreel"><span>▶</span>PLAY SHOWREEL</button></div></div><p class="showreel-note">Click to play · Sound is controlled by you</p></div></section>
 <section id="work" class="horizontal-work" style="padding-top:24px"><div class="work-pin"><div class="wrap">
@@ -1580,5 +1591,5 @@ updateResumeLink();
 #work:has(#grid .proj.project-reveal-shown:hover) .work-pin{background-color:#090a0b;}
 #work #grid .proj:hover .thumb img{filter:none!important;transform:none!important;}
 }
-</style><script id="journey-calendar-controller">(()=>{let root,items,year,period,bar,active=-1,queued=false;function update(){queued=false;if(!root||!root.isConnected)return;const line=innerHeight*.46;let i=0;items.forEach((el,j)=>{if(el.getBoundingClientRect().top<=line)i=j});const start=items[0].getBoundingClientRect().top;const end=items[1].getBoundingClientRect().top;const progress=Math.max(0,Math.min(1,(line-start)/Math.max(1,end-start)));const displayYear=i===1?2026:2023+Math.min(2,Math.floor(progress*3));if(i!==active||year.textContent!==String(displayYear)){active=i;items.forEach((el,j)=>el.classList.toggle('jc-active',j===i));year.textContent=String(displayYear);period.textContent=items[i].dataset.period;year.classList.remove('flip');void year.offsetWidth;year.classList.add('flip')}const r=root.getBoundingClientRect();bar.style.width=Math.max(0,Math.min(100,(line-r.top)/Math.max(1,r.height)*100))+'%'}function schedule(){if(!queued){queued=true;requestAnimationFrame(update)}}function init(){root=document.querySelector('#experience .journey-layout');if(!root)return;items=[...root.querySelectorAll('.tl .it')];year=root.querySelector('.jc-year');period=root.querySelector('.jc-period');bar=root.querySelector('.jc-track span');addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule);schedule()}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init()})();</script></body>
+</style><script id="journey-calendar-controller">(()=>{let root,items,year,period,bar,active=-1,queued=false;function update(){queued=false;if(!root||!root.isConnected)return;const stage=root.querySelector('.jc-stage');const r=root.getBoundingClientRect();const top=parseFloat(getComputedStyle(stage).top)||90;const travel=Math.max(1,r.height-stage.offsetHeight);const progress=Math.max(0,Math.min(1,(top-r.top)/travel));const step=Math.min(3,Math.floor(progress*4));const i=step===3?1:0;const displayYear=2023+step;if(i!==active||year.textContent!==String(displayYear)){active=i;items.forEach((el,j)=>{el.classList.toggle('jc-active',j===i);el.setAttribute('aria-hidden',String(j!==i))});year.textContent=String(displayYear);period.textContent=items[i].dataset.period;year.classList.remove('flip');void year.offsetWidth;year.classList.add('flip')}bar.style.width=(progress*100)+'%'}function schedule(){if(!queued){queued=true;requestAnimationFrame(update)}}function init(){root=document.querySelector('#experience .journey-layout');if(!root)return;items=[...root.querySelectorAll('.tl .it')];year=root.querySelector('.jc-year');period=root.querySelector('.jc-period');bar=root.querySelector('.jc-track span');addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule);schedule()}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init()})();</script></body>
 </html>
