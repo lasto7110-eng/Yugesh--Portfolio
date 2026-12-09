@@ -1441,23 +1441,22 @@ updateResumeLink();
  const dive=()=>{
   if(state!=='hero')return;state='diving';
   if(reduced){unlock();return;}
-  // Expand a clean portal from the ACTUAL laptop screen position. No giant pixelated text zoom.
+  // Full-resolution portal: animate its reveal, not the text or the screen texture.
   const r=screen.getBoundingClientRect(),w=innerWidth,h=innerHeight;
-  portal.style.visibility='visible';portal.style.opacity='1';
-  const x=r.left+r.width/2-w/2,y=r.top+r.height/2-h/2;
-  const sx=Math.max(.025,r.width/w),sy=Math.max(.025,r.height/h);
-  portal.style.transform=`translate(${x}px,${y}px) scale(${sx},${sy})`;
-  portal.style.borderRadius='18px';
+  const brand=portal.querySelector('.ld-portal-brand');
+  const clip=`inset(${Math.max(0,r.top)}px ${Math.max(0,w-r.right)}px ${Math.max(0,h-r.bottom)}px ${Math.max(0,r.left)}px round 12px)`;
+  Object.assign(portal.style,{visibility:'visible',opacity:'1',transform:'none',borderRadius:'0',clipPath:clip});
   intro.classList.add('ld-transition');
-  requestAnimationFrame(()=>requestAnimationFrame(()=>{
-   animation=portal.animate([
-    {transform:`translate(${x}px,${y}px) scale(${sx},${sy})`,borderRadius:'18px',filter:'brightness(.8)'},
-    {offset:.38,transform:`translate(${x*.52}px,${y*.52}px) scale(${sx+(1-sx)*.48},${sy+(1-sy)*.48})`,borderRadius:'12px',filter:'brightness(1.15)'},
-    {transform:'translate(0px,0px) scale(1,1)',borderRadius:'0px',filter:'brightness(1)'}
-   ],{duration:1550,easing:'cubic-bezier(.62,0,.12,1)',fill:'forwards'});
-  }));
-  setTimeout(()=>{if(state!=='diving')return;intro.style.transition='opacity .7s ease';intro.classList.add('ld-done');document.body.classList.add('go');document.getElementById('app')?.classList.add('go');html.classList.remove('ld-locked');setTimeout(unlock,650)},1650);
-  setTimeout(unlock,3100);
+  const easing='cubic-bezier(.22,.75,.22,1)';
+  animation=portal.animate([{clipPath:clip,opacity:.55},{clipPath:'inset(0px 0px 0px 0px round 0px)',opacity:1}],{duration:1150,easing,fill:'forwards'});
+  if(brand)brand.animate([{opacity:0,transform:'translateY(12px)'},{offset:.35,opacity:0},{opacity:1,transform:'translateY(0)'}],{duration:1150,easing,fill:'forwards'});
+  animation.finished.then(()=>{
+   if(state!=='diving')return;
+   document.body.classList.add('go');document.getElementById('app')?.classList.add('go');
+   if(brand)brand.animate([{opacity:1},{opacity:0,transform:'translateY(-8px)'}],{duration:420,easing:'ease-in-out',fill:'forwards'});
+   intro.animate([{opacity:1},{opacity:0}],{duration:650,delay:180,easing:'ease-in-out',fill:'forwards'}).finished.then(unlock,unlock);
+  },unlock);
+  setTimeout(unlock,2800);
  };
  document.getElementById('ldEnter')?.addEventListener('click',dive);
  document.getElementById('ldSkip')?.addEventListener('click',unlock);
