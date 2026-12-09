@@ -1434,7 +1434,7 @@ updateResumeLink();
  html.classList.add('ld-locked');
  const clean=()=>{window.removeEventListener('wheel',wheel);window.removeEventListener('keydown',key);window.removeEventListener('touchstart',touchstart);window.removeEventListener('touchmove',touchmove);};
  const unlock=()=>{
-  if(state==='done')return;state='done';clean();intro.classList.add('ld-done');
+  if(state==='done')return;state='done';clean();intro.style.removeProperty('opacity');intro.style.removeProperty('transition');intro.classList.add('ld-done');
   document.body.classList.add('go');document.getElementById('app')?.classList.add('go');html.classList.remove('ld-locked');
   intro.setAttribute('aria-hidden','true');setTimeout(()=>intro.remove(),800);
  };
@@ -1449,8 +1449,21 @@ updateResumeLink();
   document.body.classList.add('go');document.getElementById('app')?.classList.add('go');
   stage.style.transformOrigin=`${cx}px ${cy}px`;
   animation=stage.animate([{transform:'translate3d(0,0,0) scale(1)'},{transform:`translate3d(${innerWidth/2-cx}px,${innerHeight/2-cy}px,0) scale(${zoom})`}],{duration:1050,easing,fill:'forwards'});
-  intro.animate([{opacity:1},{offset:.32,opacity:1},{opacity:0}],{duration:1050,easing:'ease-in-out',fill:'forwards'}).finished.then(unlock,unlock);
-  setTimeout(unlock,1300);
+  // Keep the camera move intact; blend the overlay into the already revealed hero.
+  intro.style.setProperty('transition','none','important');
+  intro.style.setProperty('will-change','opacity');
+  const fadeStart=performance.now();
+  const fadeDuration=1550;
+  const blend=now=>{
+   if(state!=='diving')return;
+   const t=Math.max(0,Math.min(1,(now-fadeStart-480)/(fadeDuration-480)));
+   const smooth=t*t*(3-2*t);
+   intro.style.setProperty('opacity',String(1-smooth),'important');
+   if(t<1)requestAnimationFrame(blend);
+   else{intro.style.setProperty('opacity','0','important');unlock();}
+  };
+  requestAnimationFrame(blend);
+  setTimeout(()=>{if(state==='diving'){intro.style.setProperty('opacity','0','important');unlock();}},1800);
  };
  document.getElementById('ldEnter')?.addEventListener('click',dive);
  document.getElementById('ldSkip')?.addEventListener('click',unlock);
