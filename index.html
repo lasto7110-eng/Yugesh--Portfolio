@@ -759,6 +759,8 @@ html.ld-locked,html.ld-locked body{overflow:hidden!important}
 }
 @media(max-width:768px) and (max-height:620px){#work .work-pin{padding-top:48px!important}#work .work-pin h2{font-size:1.4rem!important}}
 @media(prefers-reduced-motion:reduce){#work #grid .proj{opacity:1!important;filter:none!important;translate:none!important;scale:1!important}}
+</style><style id="instagram-manager-site-style">
+#instagram{background:#101113;color:#f3f1e9;padding:100px 0 110px}#instagram .ig-kicker{font-size:12px;text-transform:uppercase;letter-spacing:.22em;color:#d1ff59}#instagram h2{font-size:clamp(36px,6vw,80px);line-height:1.04;margin:16px 0 40px;letter-spacing:-.055em}#instagram h2 em{font-style:normal;color:#d1ff59}#instagram .ig-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}#instagram .ig-card{display:flex;gap:22px;align-items:center;min-height:195px;padding:30px;border:1px solid #ffffff25;border-radius:20px;background:#ffffff08;color:inherit;text-decoration:none;transition:transform .25s,border-color .25s,background .25s}#instagram .ig-card:hover{transform:translateY(-5px);border-color:#d1ff59;background:#ffffff10}#instagram .ig-logo{width:84px;height:84px;flex:none;border-radius:21px;object-fit:cover;background:#24272a;border:1px solid #ffffff22}#instagram .ig-fallback{display:grid;place-items:center;font-size:34px;color:#d1ff59}#instagram .ig-info{min-width:0;flex:1}#instagram .ig-info strong{display:block;font-size:clamp(20px,2.3vw,29px);letter-spacing:-.03em;overflow-wrap:anywhere}#instagram .ig-info p{color:#b7b8b4;margin:10px 0;font-size:14px;line-height:1.6}#instagram .ig-handle{font-size:12px;color:#d1ff59;overflow-wrap:anywhere}#instagram .ig-arrow{font-size:24px;align-self:flex-start;color:#d1ff59}@media(max-width:740px){#instagram{padding:68px 0}#instagram .ig-grid{grid-template-columns:1fr}#instagram .ig-card{padding:22px;gap:16px;min-height:155px}#instagram .ig-logo{width:64px;height:64px;border-radius:16px}#instagram .ig-arrow{font-size:19px}}@media(prefers-reduced-motion:reduce){#instagram .ig-card{transition:none}}
 </style></head>
 <body>
 <style id="ld-premium-finish">
@@ -919,6 +921,7 @@ $("#app").innerHTML=`
 </div></div></section>
 <div class="cert-viewer" id="certViewer" hidden role="dialog" aria-modal="true" aria-label="Certificate PDF viewer"><div class="cert-viewer-head"><strong id="certViewerTitle">Certificate</strong><div><a id="certViewerExternal" target="_blank" rel="noopener noreferrer">Open in new tab ↗</a><button id="certViewerClose" type="button" aria-label="Close certificate viewer">✕</button></div></div><iframe id="certViewerFrame" title="Certificate PDF" loading="lazy" allow="fullscreen"></iframe></div>
 
+<section id="instagram" aria-label="Instagram profiles"><div class="wrap"><span class="ig-kicker">Follow the creative journey</span><h2>Find me beyond<br><em>the frame.</em></h2><div class="ig-grid" id="instagramProfiles"><a class="ig-card" href="https://www.instagram.com/yugi.visuals/" target="_blank" rel="noopener noreferrer"><span class="ig-logo ig-fallback" aria-hidden="true">◎</span><span class="ig-info"><strong>Yugi Visuals</strong><p>Creative edits, design and visual storytelling.</p><span class="ig-handle">@yugi.visuals</span></span><span class="ig-arrow">↗</span></a><a class="ig-card" href="https://www.instagram.com/frame_theory_official/" target="_blank" rel="noopener noreferrer"><span class="ig-logo ig-fallback" aria-hidden="true">◎</span><span class="ig-info"><strong>Frame Theory</strong><p>Creative studio, stories and visual projects.</p><span class="ig-handle">@frame_theory_official</span></span><span class="ig-arrow">↗</span></a></div></div></section>
 <section id="contact" style="padding-top:24px"><div class="wrap contact">
 <div><span class="label">Contact</span><h2 style="margin-bottom:20px">LET'S CREATE <span class="c">SOMETHING.</span></h2>
 <p>Have a creative project, collaboration, or opportunity in mind? Let's connect and bring your ideas to life.</p>
@@ -1702,5 +1705,14 @@ html.ld-locked #app.go{visibility:visible}
 @keyframes ldArrowLight{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
 #pre .ld-person{filter:drop-shadow(0 12px 18px rgba(0,0,0,.22))}
 </style>
-</body>
+<script id="instagram-manager-site-script">
+(()=>{
+const defaults=[{title:'Yugi Visuals',description:'Creative edits, design and visual storytelling.',instagram_url:'https://www.instagram.com/yugi.visuals/',logo_url:'',sort_order:0},{title:'Frame Theory',description:'Creative studio, stories and visual projects.',instagram_url:'https://www.instagram.com/frame_theory_official/',logo_url:'',sort_order:1}];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safe=s=>{try{const u=new URL(s);return u.protocol==='https:'?u.href:''}catch{return ''}};
+function draw(rows){const host=document.getElementById('instagramProfiles');if(!host)return;host.replaceChildren();for(const x of rows){const url=safe(x.instagram_url);if(!url)continue;const link=document.createElement('a');link.className='ig-card';link.href=url;link.target='_blank';link.rel='noopener noreferrer';const logo=safe(x.logo_url);const image=logo?`<img class="ig-logo" src="${esc(logo)}" alt="${esc(x.title)} logo" loading="lazy">`:'<span class="ig-logo ig-fallback" aria-hidden="true">◎</span>';let handle='';try{handle='@'+new URL(url).pathname.split('/').filter(Boolean)[0]}catch{}link.innerHTML=image+`<span class="ig-info"><strong>${esc(x.title)}</strong><p>${esc(x.description)}</p><span class="ig-handle">${esc(handle)}</span></span><span class="ig-arrow">↗</span>`;host.append(link)}document.getElementById('instagram').hidden=!host.children.length}
+async function load(){if(!window.supabase?.createClient)return;try{const client=window.supabase.createClient('https://arzkjiblnrvunqobunjk.supabase.co','sb_publishable_TK8EyJcuJKN4fCWq6cpIVQ_c5abN9wn',{auth:{persistSession:false,autoRefreshToken:false}});const {data,error}=await client.from('instagram_profiles').select('title,description,instagram_url,logo_url,sort_order').order('sort_order',{ascending:true});if(!error&&data)draw(data)}catch(e){console.warn('Instagram profiles: showing fallback cards',e)}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',load,{once:true});else load();
+})();
+</script></body>
 </html>
