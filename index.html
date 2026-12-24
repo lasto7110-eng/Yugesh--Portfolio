@@ -810,7 +810,7 @@ html.ld-locked,html.ld-locked body{overflow:hidden!important}
 <div class="ft">
 <div><div class="brand">YUGESH P<span class="c">.</span></div><div class="tag">EDIT. DESIGN. CREATE.</div></div>
 <nav aria-label="Footer"><a href="#home">Home</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#work">Work</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
-<div><a id="fmail" href="#"></a><br><a id="fli" href="#" target="_blank" rel="noopener">LinkedIn</a><br><a href="#home">Back to Top ↑</a></div>
+<div><a id="fmail" href="#"></a><br><a id="fli" href="#" target="_blank" rel="noopener">LinkedIn</a><br><a href="https://www.instagram.com/yugi.visuals/" target="_blank" rel="noopener noreferrer">Instagram · Yugi Visuals</a><br><a href="https://www.instagram.com/frame_theory_official/" target="_blank" rel="noopener noreferrer">Instagram · Frame Theory</a><br><a href="#home">Back to Top ↑</a></div>
 </div>
 <div class="copy">© 2026 Yugesh P. All rights reserved.</div>
 </div>
@@ -831,6 +831,7 @@ const SITE={
  resume:"./assets/Yugesh_P_Resume.pdf", // put your resume PDF here
  email:"yugesh.professional@gmail.com", phone:"+91 9342900968",
  location:"Sattur, Tamil Nadu, India", linkedin:"https://linkedin.com/in/yugeshyugi337",
+ instagramVisuals:"https://www.instagram.com/yugi.visuals/", instagramFrameTheory:"https://www.instagram.com/frame_theory_official/",
  // PROJECTS: add image:"./assets/x.jpg" and/or video:"./assets/x.mp4", link:"https://..." to replace placeholders
  projects:[
   {t:"Event Highlight Video",c:"Video Editing",d:"College cultural event highlight editing.",tools:"CapCut, DaVinci Resolve",obj:"Capture the energy of a college event in a short highlight."},
@@ -863,6 +864,8 @@ $("#app").innerHTML=`
 <div class="ctas"><a class="btn fill" href="#work">Explore My Work ↗</a><a id="heroReel" class="btn dark" href="#showreel" hidden>▷ Watch showreel</a><a class="btn dark" href="${SITE.resume}" download>Download Resume ↓</a></div>
 <div class="meta"><span>Based in ${SITE.location.replace(", India","")}, India</span>
 <a href="${SITE.linkedin}" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6c.6-1 2-1.9 3.9-1.9 4 0 4.8 2.600 4.800 6V21h-4v-5c0-1.300 0-3-1.900-3s-2.100 1.400-2.100 2.900V21h-4z"/></svg></a>
+<a href="${SITE.instagramVisuals}" target="_blank" rel="noopener noreferrer" aria-label="Instagram — Yugi Visuals" title="@yugi.visuals"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+<a href="${SITE.instagramFrameTheory}" target="_blank" rel="noopener noreferrer" aria-label="Instagram — Frame Theory" title="@frame_theory_official"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
 <a href="mailto:${SITE.email}" aria-label="Email"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a></div>
 <div class="scroll"><i></i>Scroll</div>
 </div>
@@ -920,7 +923,7 @@ $("#app").innerHTML=`
 <div><span class="label">Contact</span><h2 style="margin-bottom:20px">LET'S CREATE <span class="c">SOMETHING.</span></h2>
 <p>Have a creative project, collaboration, or opportunity in mind? Let's connect and bring your ideas to life.</p>
 <ul class="ci"><li><b>Name</b>${SITE.name}</li><li><b>Email</b><a href="mailto:${SITE.email}">${SITE.email}</a></li><li><b>Phone</b><a href="tel:${SITE.phone.replace(/\s/g,"")}">${SITE.phone}</a></li><li><b>Location</b>${SITE.location}</li><li><b>LinkedIn</b><a href="${SITE.linkedin}" target="_blank" rel="noopener">${SITE.linkedin.replace("https://","")}</a></li></ul>
-<div class="ctas"><a class="btn fill" href="mailto:${SITE.email}">Send Email</a><a class="btn" href="${SITE.linkedin}" target="_blank" rel="noopener">Connect on LinkedIn</a></div></div>
+<div class="ctas"><a class="btn fill" href="mailto:${SITE.email}">Send Email</a><a class="btn" href="${SITE.linkedin}" target="_blank" rel="noopener">Connect on LinkedIn</a><a class="btn" href="${SITE.instagramVisuals}" target="_blank" rel="noopener noreferrer">Yugi Visuals ↗</a><a class="btn" href="${SITE.instagramFrameTheory}" target="_blank" rel="noopener noreferrer">Frame Theory ↗</a></div></div>
 <form id="form" novalidate aria-label="Contact form">
 <label>Your name<input name="n" autocomplete="name"><span class="err"></span></label>
 <label>Your email<input name="e" type="email" autocomplete="email"><span class="err"></span></label>
