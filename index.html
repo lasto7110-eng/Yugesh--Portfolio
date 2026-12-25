@@ -852,9 +852,8 @@ const ic=p=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
 const ar='<span class="arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M8 7h9v9"/></svg></span>';
 const tools={
  "Video Editing":[["CapCut","Expert"],["InShot","Expert"],["DaVinci Resolve","Intermediate"],["Adobe After Effects","Intermediate"]],
- "Graphic Design":[["Canva"],["Event Poster Design"],["Social Media Creatives"],["Promotional Graphics"]],
- "AI Tools":[["Google Flow"],["ChatGPT"],["Claude"],["Gemini"]],
- "Additional Skills":[["Digital Marketing"],["Social Media Content Planning"],["UI/UX Fundamentals"]]};
+ "Graphic Design":[["Canva"],["Event Poster Design"],["Social Media Creatives"]],
+ "AI & Marketing":[["Google Flow"],["ChatGPT"],["Digital Marketing"]]};
 const steps=[["IDEA","Creative Ideation"],["CONCEPT","AI-Assisted Concept Development"],["CREATE","Video Editing & Graphic Production"],["REFINE","Final Content Delivery"]];
 const cats=[];
 const photo=SITE.photo&&!SITE.photo.startsWith("__")?`<img src="${SITE.photo}" alt="Portrait of Yugesh P with CapCut, Canva, ChatGPT and Google Flow icons" width="1254" height="1254" fetchpriority="high">`:`<div class="ph">Add your portrait at SITE.photo</div>`;
@@ -920,7 +919,6 @@ $("#app").innerHTML=`
 </div></div></section>
 <div class="cert-viewer" id="certViewer" hidden role="dialog" aria-modal="true" aria-label="Certificate PDF viewer"><div class="cert-viewer-head"><strong id="certViewerTitle">Certificate</strong><div><a id="certViewerExternal" target="_blank" rel="noopener noreferrer">Open in new tab ↗</a><button id="certViewerClose" type="button" aria-label="Close certificate viewer">✕</button></div></div><iframe id="certViewerFrame" title="Certificate PDF" loading="lazy" allow="fullscreen"></iframe></div>
 
-<section id="instagram" aria-label="Instagram profiles"><div class="wrap"><span class="ig-kicker">Follow the creative journey</span><h2>Find me beyond<br><em>the frame.</em></h2><div class="ig-grid" id="instagramProfiles"><a class="ig-card" href="https://www.instagram.com/yugi.visuals/" target="_blank" rel="noopener noreferrer"><span class="ig-logo ig-fallback" aria-hidden="true">◎</span><span class="ig-info"><strong>Yugi Visuals</strong><p>Creative edits, design and visual storytelling.</p><span class="ig-handle">@yugi.visuals</span></span><span class="ig-arrow">↗</span></a><a class="ig-card" href="https://www.instagram.com/frame_theory_official/" target="_blank" rel="noopener noreferrer"><span class="ig-logo ig-fallback" aria-hidden="true">◎</span><span class="ig-info"><strong>Frame Theory</strong><p>Creative studio, stories and visual projects.</p><span class="ig-handle">@frame_theory_official</span></span><span class="ig-arrow">↗</span></a></div></div></section>
 <section id="contact" style="padding-top:24px"><div class="wrap contact">
 <div><span class="label">Contact</span><h2 style="margin-bottom:20px">LET'S CREATE <span class="c">SOMETHING.</span></h2>
 <p>Have a creative project, collaboration, or opportunity in mind? Let's connect and bring your ideas to life.</p>
@@ -1763,6 +1761,7 @@ html.ld-locked #tl-dock{visibility:hidden}
 #about .wd{opacity:.2;transition:opacity .35s}#about .wd.lit{opacity:1}
 /* 5. Skill cards snap together, 6. project frames lean with speed */
 #skills{overflow-x:clip}
+@media(min-width:900px){#skills.dark-s .wrap .tg{grid-template-columns:repeat(3,minmax(0,1fr))!important}#skills.dark-s .wrap .tg>div{grid-column:auto!important}}
 html.intro-seen #pre{display:none!important}
 #home .photo::after{display:none!important}
 #work .proj.previewing .inline-player{pointer-events:none}
