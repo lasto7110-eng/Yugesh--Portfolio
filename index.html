@@ -775,7 +775,6 @@ html.ld-locked,html.ld-locked body{overflow:hidden!important}
 #pre .ld-id.ld-dragging{translate:0 0}
 @media(prefers-reduced-motion:reduce){#pre .ld-stage:before,#pre .ld-id{translate:none!important;transition:none!important}}
 </style>
-<script>try{if(localStorage.getItem('yp-intro-seen'))document.documentElement.classList.add('intro-seen')}catch{}</script>
 <div id="pre" class="laptop-dive-intro" role="dialog" aria-modal="true" aria-label="Yugesh cinematic portfolio introduction" tabindex="-1">
   <div class="ld-noise" aria-hidden="true"></div>
   <div class="ld-stage" aria-hidden="true">
@@ -1489,7 +1488,7 @@ updateResumeLink();
  let cordFrame=0,parallaxFrame=0,cordUntil=performance.now()+2600;
  const clean=()=>{cancelAnimationFrame(cordFrame);cancelAnimationFrame(parallaxFrame);window.removeEventListener('resize',wakeCord);window.removeEventListener('wheel',wheel);window.removeEventListener('keydown',key);window.removeEventListener('touchstart',touchstart);window.removeEventListener('touchmove',touchmove);};
  const unlock=()=>{
-  if(state==='done')return;state='done';try{localStorage.setItem('yp-intro-seen','1')}catch{}clean();intro.style.removeProperty('opacity');intro.style.removeProperty('transition');intro.classList.add('ld-done');
+  if(state==='done')return;state='done';clean();intro.style.removeProperty('opacity');intro.style.removeProperty('transition');intro.classList.add('ld-done');
   document.body.classList.add('go');document.getElementById('app')?.classList.add('go');html.classList.remove('ld-locked');
   intro.setAttribute('aria-hidden','true');setTimeout(()=>intro.remove(),800);
  };
@@ -1600,7 +1599,6 @@ updateResumeLink();
  const key=e=>{if(state==='done')return;if(['ArrowDown','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();dive()}if(e.key==='Escape'){e.preventDefault();unlock()}};
  window.addEventListener('wheel',wheel,{passive:false});window.addEventListener('touchstart',touchstart,{passive:true});window.addEventListener('touchmove',touchmove,{passive:false});window.addEventListener('keydown',key);
  
- if(html.classList.contains('intro-seen')){unlock();return}
  intro.focus({preventScroll:true});
 })();
 </script>
@@ -1762,7 +1760,6 @@ html.ld-locked #tl-dock{visibility:hidden}
 /* 5. Skill cards snap together, 6. project frames lean with speed */
 #skills{overflow-x:clip}
 @media(min-width:900px){#skills.dark-s .wrap .tg{grid-template-columns:repeat(3,minmax(0,1fr))!important}#skills.dark-s .wrap .tg>div{grid-column:auto!important}}
-html.intro-seen #pre{display:none!important}
 #home .photo::after{display:none!important}
 #work .proj.previewing .inline-player{pointer-events:none}
 #work #grid .thumb{transform:skewX(var(--lean,0deg))}
